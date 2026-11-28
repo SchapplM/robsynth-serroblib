@@ -1,0 +1,13 @@
+robot_NQJ=6
+robot_NJ=6
+robot_name="S6RRRRRR1"
+robot_NL=7
+robot_gVec=1,1,1
+robot_NKP=18
+robot_KP="a1 a2 a3 a4 a5 a6 alpha1 alpha2 alpha3 alpha4 alpha5 alpha6 d1 d2 d3 d4 d5 d6"
+robot_kinconstr_exist=0
+robot_NKCP=0
+robot_KCP=""
+robot_NMPVFIXB=NOTDEFINED
+robot_NMPVFLOATB=NOTDEFINED
+robot_NTAUJFIXBREGNN=NOTDEFINED
