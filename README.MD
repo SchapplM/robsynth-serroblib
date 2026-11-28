@@ -68,6 +68,15 @@ Datenbank modifizieren: Wenn nachträglich das Format der Datenbank geändert wi
 * `add_csv_column_structsynth_origin.m`: Zusätzliche Spalten für Herkunft des Modells
 * `add_csv_column_multidofjoint.m`: Zusätzliche Spalten zur Kennzeichnung mehrwertiger Gelenke
 
+### Adding a robot by hand
+
+For a chain that does not come from the structural synthesis, in this order:
+
+1. `serroblib_add_robot`, then `serroblib_gen_bitarrays`.
+2. `serroblib_generate_mapleinput` and `serroblib_generate_code`.
+3. The scripts listed above, in the order `correct_phi_N_E`, `determine_ee_dof`, `determine_jointnumber_influence_ee_position`, `determine_multi_dof_joints`, `write_structsynth_origin`. They fill the columns that `serroblib_add_robot` leaves at `?`.
+4. Set the origin column "Manuell" to 1 by hand, then run `serroblib_gen_bitarrays` again.
+
 ### Übersichtsdateien
 
 Alle Informationen der Roboterbibliothek liegen in csv-Dateien (Trennzeichen: Semikolon) vor. Dadurch ist eine automatische Verarbeitung und eine Versionsverwaltung möglich.
