@@ -16,6 +16,7 @@ The robot models require the following toolboxes, which also have to be download
 * robotics-dep-ext: [GitHub](https://github.com/SchapplM/robotics-dep-ext), [LUH internal](https://gitlab.projekt.uni-hannover.de/imes-material/matlab-ext)
 * robotics-toolbox: [GitHub](https://github.com/SchapplM/robotics-toolbox), [LUH internal](https://gitlab.projekt.uni-hannover.de/imes-gruppe-robotik/matlab-robotik-toolbox)
 * robsynth-modelgen: [GitHub](https://github.com/SchapplM/robsynth-modelgen), [LUH internal](https://gitlab.projekt.uni-hannover.de/imes-gruppe-robotik/hybriddyn)
+  * Always needed, because some template functions are copied from it. Maple itself is only needed to generate code for new robot models; the functions of the existing models are included in this repository.
   * The environment variable `MAPLE_BIN` has to point to the current Maple installation (see README). On Windows, this has to be done through the file MAPLE_BIN.env (see README)
 
 ## Contents
@@ -29,6 +30,17 @@ The following terms are distinguished:
 * Model: exact arrangement of the joints (perpendicular, parallel, offset, in one point), e.g. `S4RRPR1` as one possibility of arranging the joints R,R,P,R in this order.
 * Variant/model variant: more specific choice of the parameters of a model, e.g. setting a previously free length parameter to zero, or an angle parameter to 0 or Pi/2. Denoted by `S4RRPR1V1`
 * Robot: parameterized robot model, e.g. "Kuka KR 5 scara R350 Z320" for a Kuka robot with kinematics of type RRPR1
+
+### Example
+
+Load an industrial robot with its parameters and compute its forward kinematics:
+
+```matlab
+RS = serroblib_create_robot_class('S6RRRRRR10V2', 'S6RRRRRR10V2_KUKA1');
+RS.fkineEE(zeros(6,1)) % pose of the end effector
+```
+
+The first argument is the model or model variant, the second one a robot from the file `models.csv` of this model. The result is an instance of the class `SerRob` of the robotics toolbox.
 
 ### Functions
 
@@ -44,12 +56,15 @@ Sorting the database:
 
 Reading and using the database:
 * `serroblib_filter_robots`: output a list of robots by filter criteria (such as number and kind of DoF)
+* `serroblib_find_robot`: find a robot model in the csv tables
 * `serroblib_create_robot_class`: create an instance of a Matlab class for a robot, which then allows further computations with the robot model
 * `serroblib_generate_mapleinput`: create the input data for the code generation of this robot
-* `serroblib_generate_code`: compute kinematics and dynamics functions symbolically with the HybrDyn toolbox.
-* `serroblib_create_template_functions`: generate the template functions of the HybrDyn toolbox.
+* `serroblib_generate_code`: compute kinematics and dynamics functions symbolically with the Maple toolbox.
+* `serroblib_create_template_functions`: generate the template functions of the Maple toolbox.
 * `serroblib_update_template_functions`: update the template functions to the newest version
-* `serroblib_addtopath`: add the Matlab functions of this robot to the Matlab path so that the function calls work.
+* `serroblib_addtopath`, `serroblib_removefrompath`: add the Matlab functions of this robot to the Matlab path so that the function calls work, or remove them.
+* `serroblib_compile_functions`: compile the Matlab functions of the robot models as mex files
+* `serroblib_format_robot_name`: format the name of a robot for publications (Latex)
 * `scripts/generate_variant_pkin_conv_fcns`: generate functions for converting the kinematics parameters between variants and their corresponding general models
 
 Determining and adding further properties of the robot (necessary because some properties can only be computed with the generated Matlab functions): 
@@ -137,8 +152,8 @@ The folder `synthesis_result_lists` contains all results of the structural synth
 
 #### Folder "hd"
 
-The kinematics and dynamics models, which are the core of this collection, are stored as Matlab functions in the respective model folders `mdl_xdof/SxRRRRRRyyyyy` in the subfolder `hd` (short for "HybrDyn").
-The meaning of the function names is explained in the README of HybrDyn. Abbreviations are used for the kind of function, the kind of derivation and the parameters used.
+The kinematics and dynamics models, which are the core of this collection, are stored as Matlab functions in the respective model folders `mdl_xdof/SxRRRRRRyyyyy` in the subfolder `hd`.
+The meaning of the function names is explained in the README of the Maple toolbox. Abbreviations are used for the kind of function, the kind of derivation and the parameters used.
 The folder `hd` only contains function files with symbolic computations specific to the system.
 
 #### Folder "tpl"
@@ -152,7 +167,7 @@ The template functions are necessary for compiling the functions as mex files.
 The template functions are stored in the folder `template_functions`.
 User-specific functions can also be added here, which are then created for the respective robot.
 This makes it possible to create compilable functions for all robots in the model database. Template functions must have the prefix "robot_" and the ending ".m.template".
-Information on the substitution expressions can be found in the existing templates from the HybrDyn repository (folder `robot_codegen_scripts/templates_num`) and in the list `codeexport/SxRRPRy/matlabfcn/SxRRPRy_matlab_code_substitution_expressions.md` created for each robot.
+Information on the substitution expressions can be found in the existing templates from the repository of the Maple toolbox (folder `robot_codegen_scripts/templates_num`) and in the list `codeexport/SxRRPRy/matlabfcn/SxRRPRy_matlab_code_substitution_expressions.md` created for each robot.
 
 
 #### Simulink models
@@ -174,5 +189,9 @@ Further examples are in the robotics repository for the robot class `SerRob`, us
 
 ## References
 
-* [Ramirez2018] Ramirez, D.: Automatic Generation of Task-specific Mechanisms using Combined Structural and Dimensional Synthesis, Dissertation, Uni Hannover (2018)
-* [KhalilKle1986] Khalil, W. and Kleinfinger, J.-F.: "A new geometric notation for open and closed-loop robots" (1986) <a name="KhalilKle1986"></a> 
+* [Schappler2025_Diss] Schappler, M.: Combined Structural and Dimensional Synthesis of Task-Specific Parallel-Robot Manipulators: Functional Redundancy and Design Optimization, Dr.-Ing. thesis, Leibniz Universität Hannover (2025), [doi:10.15488/19028](https://doi.org/10.15488/19028)
+  * Database of serial chains and their use as leg chains of parallel robots, Sect. 3.2.1 and 3.3.1
+* [Ramirez2018] Ramirez, D.: Automatic Generation of Task-specific Serial Mechanisms using Combined Structural and Dimensional Synthesis, dissertation, Leibniz Universität Hannover (2018), [doi:10.15488/4571](https://doi.org/10.15488/4571)
+  * Structural synthesis of serial chains
+* [KhalilKle1986] Khalil, W., Kleinfinger, J.-F.: A new geometric notation for open and closed-loop robots, IEEE International Conference on Robotics and Automation (1986), [doi:10.1109/robot.1986.1087552](https://doi.org/10.1109/robot.1986.1087552) <a name="KhalilKle1986"></a> 
+  * Notation of the MDH parameters
