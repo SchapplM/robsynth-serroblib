@@ -1,72 +1,73 @@
-# Bibliothek serieller Roboter
+# Library of serial robots
 
-Dieses Repo enthält eine Sammlung von Modellen serieller Roboter. Die Modelle beinhalten symbolisch generierte Kinematik und Dynamik der Roboter. Außerdem stehen Parameter-Datensätze für existierende Roboter zur Verfügung.
+This repository contains a collection of models of serial robots. The models comprise symbolically generated kinematics and dynamics of the robots. In addition, parameter sets of existing robots are available.
 
 Moritz Schappler, moritz.schappler@imes.uni-hannover.de, 2018-08  
-(C) Institut für Mechatronische Systeme, Universität Hannover
+(C) Institute of Mechatronic Systems, University of Hannover
 
-## Benutzung
+## Usage
 
-Für die Benutzung des Repos muss mit dem Skript `serroblib_path_init.m` aus dem Hauptordner die Pfadinitialisierung durchgeführt werden.
+To use this repository, the path has to be initialized with the script `serroblib_path_init.m` from the root folder.
 
-### Abhängigkeiten
+### Dependencies
 
-Die Robotermodelle setzen folgende ebenfalls herunterzuladenden Toolboxen mit initialisiertem Pfad voraus:
-* imes-matlab: [GitHub](https://github.com/SchapplM/matlab_toolbox), [LUH-intern](https://gitlab.projekt.uni-hannover.de/imes-material/matlab-toolbox)
-* imes-matlab-robotics [GitHub](https://github.com/SchapplM/robotics-toolbox), [LUH-intern](https://gitlab.projekt.uni-hannover.de/imes-gruppe-robotik/matlab-robotik-toolbox)
-* robot-dynamics-hybriddyn: [GitHub](https://github.com/SchapplM/robsynth-modelgen), [LUH-intern](https://gitlab.projekt.uni-hannover.de/imes-gruppe-robotik/hybriddyn)
-  * Die Umgebungsvariable `MAPLE_BIN` muss auf die aktuelle Maple-Installation verweisen (siehe README). Unter Windows muss dies über die Datei MAPLE_BIN.env umgesetzt werden (siehe README)
+The robot models require the following toolboxes, which also have to be downloaded and have their path initialized in Matlab (in this order):
+* matlab_toolbox: [GitHub](https://github.com/SchapplM/matlab_toolbox), [LUH internal](https://gitlab.projekt.uni-hannover.de/imes-material/matlab-toolbox)
+* robotics-dep-ext: [GitHub](https://github.com/SchapplM/robotics-dep-ext), [LUH internal](https://gitlab.projekt.uni-hannover.de/imes-material/matlab-ext)
+* robotics-toolbox: [GitHub](https://github.com/SchapplM/robotics-toolbox), [LUH internal](https://gitlab.projekt.uni-hannover.de/imes-gruppe-robotik/matlab-robotik-toolbox)
+* robsynth-modelgen: [GitHub](https://github.com/SchapplM/robsynth-modelgen), [LUH internal](https://gitlab.projekt.uni-hannover.de/imes-gruppe-robotik/hybriddyn)
+  * The environment variable `MAPLE_BIN` has to point to the current Maple installation (see README). On Windows, this has to be done through the file MAPLE_BIN.env (see README)
 
-## Inhalt
+## Contents
 
-Die Robotermodelle sind nach der Anzahl der Gelenk-FG der Roboter aufgeteilt und in csv-Dateien tabellarisch aufgelistet.
-Zum Eintragen, Auslesen und Filtern von Robotermodellen existieren Funktionen.
+The robot models are sorted by the number of joint DoF of the robots and listed in csv tables.
+There are functions for adding, reading and filtering robot models.
 
-Im Folgenden wird unterschieden zwischen
+The following terms are distinguished:
 
-* Typ: Gekennzeichnet durch Anzahl und Art der Gelenke. Z.B. `S4RRPR` (S=Seriell, 4=4FG, RRPR=Reihenfolge der Gelenke)
-* Modell: Genaue Anordnung der Gelenke (Senkrecht, Parallel, Verschoben, in einem Punkt). Z.B. `S4RRPR1` als eine Möglichkeit, die Gelenke R,R,P,R in dieser Reihenfolge anzuordnen.
-* Variante/Modellvariante: Speziellere Wahl der Parameter für ein Modell. Z.B. setzen eines vorher frei wählbaren Längenparameters auf Null oder eines Winkelparameters auf 0 oder Pi/2. Kennzeichnung durch `S4RRPR1V1`
-* Roboter: Parametriertes Robotermodell. Z.B. "Kuka KR 5 scara R350 Z320" für Kuka-Roboter mit Kinematik vom Typ RRPR1
+* Type: characterized by the number and kind of joints, e.g. `S4RRPR` (S=serial, 4=4 DoF, RRPR=order of the joints)
+* Model: exact arrangement of the joints (perpendicular, parallel, offset, in one point), e.g. `S4RRPR1` as one possibility of arranging the joints R,R,P,R in this order.
+* Variant/model variant: more specific choice of the parameters of a model, e.g. setting a previously free length parameter to zero, or an angle parameter to 0 or Pi/2. Denoted by `S4RRPR1V1`
+* Robot: parameterized robot model, e.g. "Kuka KR 5 scara R350 Z320" for a Kuka robot with kinematics of type RRPR1
 
-### Funktionen
+### Functions
 
-Die genauen Übergabeargumente und Funktionsweisen sind dem Quelltext der Funktionen und Beispielaufrufen zu entnehmen.
+The exact arguments and the way the functions work can be taken from their source code and from example calls.
 
-Datenbank aufbauen (z.B. mit Struktursynthese-Ergebnissen):
-* `serroblib_add_robot`: Hinzufügen eines neuen Roboters zur Datenbank. Der Roboter wird mit modifizierten DH-Parametern nach [KhalilKle1986] beschrieben.
+Building the database (e.g. with results of the structural synthesis):
+* `serroblib_add_robot`: add a new robot to the database. The robot is described with modified DH parameters according to [KhalilKle1986].
 
-Datenbank sortieren:
-* `serroblib_gen_bitarrays`: Robotermodelle aus den csv-Tabellen effizient als Bit-Array in Matlab-Datendateien speichern. Muss durchgeführt werden, bevor die Datenbank ausgelesen wird.
-* `serroblib_create_robot_csv_all`: Skript zum Schreiben von csv-Tabellen zur Beschreibung der einzelnen Roboter zu den Modellen.
-* `serroblib_remove_robot`: Robotermodell aus Datenbank entfernen.
+Sorting the database:
+* `serroblib_gen_bitarrays`: save the robot models from the csv tables efficiently as bit arrays in Matlab data files. Has to be done before the database is read.
+* `serroblib_create_robot_csv_all`: script for writing csv tables that describe the individual robots of the models.
+* `serroblib_remove_robot`: remove a robot model from the database.
 
-Datenbank auslesen und benutzen:
-* `serroblib_filter_robots`: Liste von Robotern nach Filterkriterien (wie Anzahl und Art der FG) ausgeben
-* `serroblib_create_robot_class`: Instanz einer Matlab-Klasse für einen Roboter erstellen, damit sind dann weitere Berechnungen mit dem Modell des Roboters möglich
-* `serroblib_generate_mapleinput`: Eingabedaten zur Code-Generierung für diesen Roboter erstellen
-* `serroblib_generate_code`: Kinematik- und Dynamikfunktionen symbolisch mit der HybrDyn-Toolbox berechnen lassen.
-* `serroblib_create_template_functions`: Vorlagen-Funktionen der HybrDyn-Toolbox generieren.
-* `serroblib_update_template_functions`: Aktualisiere die Vorlagen-Funktionen auf die neuste Version
-* `serroblib_addtopath`: Matlab-Funktionen dieses Roboters zum Matlab-Pfad hinzufügen, damit die Funktionsaufrufe funktionieren.
-* `scripts/generate_variant_pkin_conv_fcns`: Generiere Funktionen zur Umwandlung der Kinematikparameter von Varianten und ihren zugehörigen allgemeineren Modellen
+Reading and using the database:
+* `serroblib_filter_robots`: output a list of robots by filter criteria (such as number and kind of DoF)
+* `serroblib_create_robot_class`: create an instance of a Matlab class for a robot, which then allows further computations with the robot model
+* `serroblib_generate_mapleinput`: create the input data for the code generation of this robot
+* `serroblib_generate_code`: compute kinematics and dynamics functions symbolically with the HybrDyn toolbox.
+* `serroblib_create_template_functions`: generate the template functions of the HybrDyn toolbox.
+* `serroblib_update_template_functions`: update the template functions to the newest version
+* `serroblib_addtopath`: add the Matlab functions of this robot to the Matlab path so that the function calls work.
+* `scripts/generate_variant_pkin_conv_fcns`: generate functions for converting the kinematics parameters between variants and their corresponding general models
 
-Zusätzliche Eigenschaften des Roboters ermitteln und ebenfalls eintragen (ist notwendig, da manche Eigenschaften erst mit den generierten Matlab-Funktionen berechnet werden können): 
+Determining and adding further properties of the robot (necessary because some properties can only be computed with the generated Matlab functions): 
 * `scripts/correct_phi_N_E.m`
 * `scripts/determine_jointnumber_influence_ee_position.m`
 * `scripts/determine_ee_dof.m`
 * `scripts/write_structsynth_origin.m`
 * `scripts/determine_multi_dof_joints.m`
 
-Datenbank prüfen:
-* Mit `scripts/check_model_enumeration.m` lässt sich prüfen, ob nach Lösung von Kinematiken Lücken in der Nummerierung auftreten.
-* Mit `scripts/check_structsynth_origin.m` wird geprüft, ob für jedes Modell in der Datenbank mindestens eine Herkunft angegeben ist (Manuell erstellt oder automatische Struktursynthese mit bestimmten Einstellungen).
+Checking the database:
+* `scripts/check_model_enumeration.m` checks whether the numbering has gaps after kinematics have been deleted.
+* `scripts/check_structsynth_origin.m` checks whether at least one origin is given for each model in the database (created manually, or automatic structural synthesis with certain settings).
 
-Datenbank modifizieren: Wenn nachträglich das Format der Datenbank geändert wird, geschieht dies automatisiert über Skripte (Ordner `scripts`). Die folgenden Skripte können als Beispiele für weitere Modifikationen dienen:
-* `add_csv_column_ee_phi.m` und `correct_phi_N_E.m`: Hinzufügen und Belegen von Spalten für zusätzliche EE-Drehung
-* `add_csv_column_pos_infl_joint.m` und `determine_jointnumber_influence_ee_position.m`: Zusätzliche Spalte für Nummer des Gelenks, das zuletzt die EE-Position beeinflusst.
-* `add_csv_column_structsynth_origin.m`: Zusätzliche Spalten für Herkunft des Modells
-* `add_csv_column_multidofjoint.m`: Zusätzliche Spalten zur Kennzeichnung mehrwertiger Gelenke
+Modifying the database: if the format of the database is changed later, this is done automatically by scripts (folder `scripts`). The following scripts can serve as examples for further modifications:
+* `add_csv_column_ee_phi.m` and `correct_phi_N_E.m`: add and fill columns for the additional EE rotation
+* `add_csv_column_pos_infl_joint.m` and `determine_jointnumber_influence_ee_position.m`: additional column for the number of the last joint that affects the EE position.
+* `add_csv_column_structsynth_origin.m`: additional columns for the origin of the model
+* `add_csv_column_multidofjoint.m`: additional columns for marking multi-DoF joints
 
 ### Adding a robot by hand
 
@@ -75,103 +76,103 @@ For a chain that does not come from the structural synthesis, in this order:
 1. `serroblib_add_robot`, then `serroblib_gen_bitarrays`.
 2. `serroblib_generate_mapleinput` and `serroblib_generate_code`.
 3. The scripts listed above, in the order `correct_phi_N_E`, `determine_ee_dof`, `determine_jointnumber_influence_ee_position`, `determine_multi_dof_joints`, `write_structsynth_origin`. They fill the columns that `serroblib_add_robot` leaves at `?`.
-4. Set the origin column "Manuell" to 1 by hand, then run `serroblib_gen_bitarrays` again.
+4. Set the origin column "Manuell" (manual) to 1 by hand, then run `serroblib_gen_bitarrays` again.
 
-### Übersichtsdateien
+### Overview files
 
-Alle Informationen der Roboterbibliothek liegen in csv-Dateien (Trennzeichen: Semikolon) vor. Dadurch ist eine automatische Verarbeitung und eine Versionsverwaltung möglich.
+All information of the robot library is stored in csv files (separator: semicolon). This allows automatic processing and version control.
 
-#### Liste der Robotermodelle für eine Gelenkfolge (SxRPR..R.csv)
+#### List of robot models for one joint sequence (SxRPR..R.csv)
 
-Die Datei `mdl_xdof/SxRRRRRR.csv` enthält die MDH-Parameter aller Robotermodelle und Modellvarianten mit der entsprechenden Gelenkfolge. Dabei ist
+The file `mdl_xdof/SxRRRRRR.csv` contains the MDH parameters of all robot models and model variants with the corresponding joint sequence. Here,
 
-* S die Kennzeichnung für serielle Roboter,
-* x die Anzahl der Gelenk-FG,
-* R/P die Kennzeichnung für Dreh- oder Schubgelenk.
+* S denotes serial robots,
+* x is the number of joint DoF,
+* R/P denotes a revolute or prismatic joint.
 
-Die Tabelle enthält die MDH-Parameter in symbolischer Form und zeigt die kinematische Struktur anhand von 0-Einträgen und 90°-Einträgen in den Parametern. Modellvarianten sind durch ein angehängtes V an den Modellnamen gekennzeichnet. Stehen aber in der Tabelle immer direkt unter den allgemeinen Modellen.
+The table contains the MDH parameters in symbolic form and shows the kinematic structure through the 0 and 90° entries in the parameters. Model variants are marked by a V appended to the model name. In the table, however, they are always directly below the general models.
 
-Die Tabellen werden automatisch von `serroblib_add_robot.m` erstellt. Es gibt folgende Spalten:
+The tables are created automatically by `serroblib_add_robot.m`. They have the following columns:
 
 * Name
-* Gelenk 1: Spalte über mehrere Unterspalten mit den Kinematik-Parametern der Gelenke (MDH)
+* Joint 1: column spanning several sub-columns with the kinematics parameters of the joint (MDH)
 * ...
-* Gelenk N: Für jedes Gelenk gibt es eine große Spalte mit Unterspalten
-* EE-Transformation (phi_N_E): Konstante Rotation (in XYZ-Euler-Winkeln) vom letzten Roboter-Körper-KS nach MDH-Notation zum Endeffektor. Diese Rotation wird so eingestellt, dass
-  * EE- und Basis-KS übereinstimmen (im Fall von 2T1R und 3T1R)
-  * die z-Achse des EE nur indirekt beeinflusst wird (im Fall 3T2R)
-* EE-FG (Basis-KS): Freiheitsgrade des Endeffektors, angegeben als 
-  * Geschwindigkeit (erste drei Spalten) und 
-  * Winkelgeschwindigkeit (Spalte 4 bis 6) im Basis-KS und als 
-  * Euler-Winkel-Zeitableitung (Spalte 7 bis 9) der XYZ-Euler-Winkel der Rotationsmatrix vom Endeffektor- ins Basis-KS.
+* Joint N: for each joint there is one large column with sub-columns
+* EE transformation (phi_N_E): constant rotation (in XYZ Euler angles) from the last body frame of the robot according to the MDH notation to the end effector. This rotation is set such that
+  * the EE frame and the base frame coincide (for 2T1R and 3T1R)
+  * the z-axis of the EE is only affected indirectly (for 3T2R)
+* EE DoF (base frame): degrees of freedom of the end effector, given as 
+  * velocity (first three columns) and 
+  * angular velocity (columns 4 to 6) in the base frame, and as 
+  * time derivative of the Euler angles (columns 7 to 9), i.e. of the XYZ Euler angles of the rotation matrix from the end-effector frame to the base frame.
 
-  Die ersten sechs Einträge entsprechen der üblichen Twist-Notation in der Schraubentheorie und in [Ramirez2018].
-* Weitere Eigenschaften: Enthält für die Berechnungen nützliche Eigenschaften, wie 
-  * die Nummer des letzten, die EE-Position beeinflussenden Gelenks oder 
-  * mögliche Ersatzdarstellungen mit mehrwertigen Gelenken (Kugel-, Kardangelenk).
-* Herkunft der kinematischen Kette: Enthält eine "1", wenn die kinematische Kette aus der jeweiligen Struktursynthese stammt. Dadurch wird direkt erkennbar, ob eine Kinematik 
-  * Händisch erstellt wurde (Spalte 1)
-  * aus der Struktursynthese serieller Roboter stammt (Spalte 2)
-  * oder als Beinkette einer PKM erzeugt wurde (Spalte 3 und 4). Beinketten für PKM z.B. mit 3T0R FG haben typischerweise mehr Gelenke und FG als die Plattform.
-  * Falls eine Modellvariante gebildet wurde, indem Drehgelenke zu Kugelgelenke zusammengefasst wurden, ist dies in Spalte 5 eingetragen.
+  The first six entries correspond to the usual twist notation in screw theory and in [Ramirez2018].
+* Further properties: contains properties useful for the computations, such as 
+  * the number of the last joint that affects the EE position, or 
+  * possible equivalent representations with multi-DoF joints (spherical, universal joint).
+* Origin of the kinematic chain: contains a "1" if the kinematic chain results from the respective structural synthesis. This shows directly whether a kinematic chain 
+  * was created manually (column 1)
+  * results from the structural synthesis of serial robots (column 2)
+  * or was generated as a leg chain of a PKM (columns 3 and 4). Leg chains for PKM, e.g. with 3T0R DoF, typically have more joints and DoF than the platform.
+  * If a model variant was created by combining revolute joints into spherical joints, this is entered in column 5.
 
-#### Liste der Roboterparameter für ein Robotermodell (models.csv)
+#### List of robot parameters for one robot model (models.csv)
 
-Die Datei `mdl_xdof/SxRRRRRRyyyyy/models.csv` enthält mögliche Roboterparameter für das entsprechende Robotermodell. Dabei ist
+The file `mdl_xdof/SxRRRRRRyyyyy/models.csv` contains possible robot parameters for the corresponding robot model. Here,
 
-* die Bezeichnung des Modells wie oben,
-* y die laufende Nummer des Robotermodells.
+* the model is denoted as above,
+* y is the running number of the robot model.
 
-Die Tabelle enthält Zahlenwerte für die einzelnen MDH-Parameter.
+The table contains numerical values of the individual MDH parameters.
 
-#### Matlab-Datei mit Modellübersicht
+#### Matlab file with model overview
 
-Die csv-Dateien enhalten alle Informationen der Roboterbibliothek. Die Daten werden zusätzlich in komprimierter Form gespeichert. In `mdl_xdof/Sx_list.mat` liegen die gleichen Daten wie in den csv-Tabellen zur einfacheren Verarbeitung in Matlab.
+The csv files contain all information of the robot library. The data is additionally stored in compressed form: `mdl_xdof/Sx_list.mat` contains the same data as the csv tables for easier processing in Matlab.
 
-#### Ordner mit Ergebnissen der Struktursynthese
+#### Folder with results of the structural synthesis
 
-Im Ordner `synthesis_result_lists` sind alle Ergebnisse der Struktursynthese serieller Ketten als Text-Dateien abgelegt. Die Ergebnisse einer Struktursynthese mit bestimmten Einstellungen werden jeweils in einer eigenen Datei abgelegt. Die Dateien werden im Skript `write_structsynth_origin.m` dafür benutzt, die Herkunft der Modelle in der Datenbank einzutragen.
+The folder `synthesis_result_lists` contains all results of the structural synthesis of serial chains as text files. The results of a structural synthesis with certain settings are each stored in a separate file. The script `write_structsynth_origin.m` uses these files to enter the origin of the models in the database.
 
-### Kinematik- und Dynamikfunktionen
+### Kinematics and dynamics functions
 
-#### Ordner "hd"
+#### Folder "hd"
 
-Die Modelle für Kinematik und Dynamik, die den Kern dieser Sammlung darstellt, sind in den jeweiligen Modellordnern `mdl_xdof/SxRRRRRRyyyyy` im Unterordner `hd` (Abkürzung für "HybrDyn") als Matlab-Funktionen abgelegt.
-Die Bedeutung der Funktionsnamen ist in der README von HybrDyn dargestellt. Es werden Abkürzungen für Funktionsart, Art der Herleitung und verwendete Parameter verwendet.
-Im Ordner `hd` sind nur Funktionsdateien mit spezifischer symbolischer Berechnung für das System abgelegt.
+The kinematics and dynamics models, which are the core of this collection, are stored as Matlab functions in the respective model folders `mdl_xdof/SxRRRRRRyyyyy` in the subfolder `hd` (short for "HybrDyn").
+The meaning of the function names is explained in the README of HybrDyn. Abbreviations are used for the kind of function, the kind of derivation and the parameters used.
+The folder `hd` only contains function files with symbolic computations specific to the system.
 
-#### Ordner "tpl"
+#### Folder "tpl"
 
-Einige Funktionen werden aus Vorlagen-Dateien generiert und im Ordner `tpl` (Abkürzung für "Templates") gespeichert.
-Diese Struktur ermöglicht eine Neu-Generierung der Vorlagen-Funktionen ohne Abspeichern einer neuen Version in Git.
-Die Vorlagen-Funktionen sind notwendig, um die Funktionen als mex-Datei kompilieren zu können.
+Some functions are generated from template files and stored in the folder `tpl` (short for "templates").
+This structure allows regenerating the template functions without storing a new version in Git.
+The template functions are necessary for compiling the functions as mex files.
 
-#### Benutzerspezifische Vorlagen-Funktionen
+#### User-specific template functions
 
-Die Vorlagen-Funktionen werden im Ordner `template_functions` abgelegt.
-Hier können auch benutzerspezifische Funktionen eingefügt werden, die dann für den jeweiligen Roboter erstellt werden.
-Damit ist es möglich, kompilierbare Funktionen für alle Roboter aus der Modelldatenbank zu erzeugen. Vorlagen-Funktionen müssen das Präfix "robot_" und die Endung ".m.template" haben.
-Informationen zu den Ersetzungsausdrücken sind in den vorhandenen Vorlagen aus dem HybrDyn-Repo (Ordner `robot_codegen_scripts/templates_num`) und der für jeden Roboter erstellten Liste `codeexport/SxRRPRy/matlabfcn/SxRRPRy_matlab_code_substitution_expressions.md` zu entnehmen.
+The template functions are stored in the folder `template_functions`.
+User-specific functions can also be added here, which are then created for the respective robot.
+This makes it possible to create compilable functions for all robots in the model database. Template functions must have the prefix "robot_" and the ending ".m.template".
+Information on the substitution expressions can be found in the existing templates from the HybrDyn repository (folder `robot_codegen_scripts/templates_num`) and in the list `codeexport/SxRRPRy/matlabfcn/SxRRPRy_matlab_code_substitution_expressions.md` created for each robot.
 
 
-#### Simulink-Modelle
+#### Simulink models
 
-Zusätzlich werden im Ordner `hd` auch Simulink-Bibliotheken abgelegt (mdl-Format, beginnend mit dem Präfix "lib"). Die Simulink-Bibliotheken können für Simulationen oder auch direkt für Regler auf Echtzeitsystemen verwendet werden.
+In addition, Simulink libraries are stored in the folder `hd` (mdl format, starting with the prefix "lib"). The Simulink libraries can be used for simulations or directly for controllers on real-time systems.
 
-### CAD-Modelle
+### CAD models
 
-Zu den Parametrierten Robotermodellen können in der Datenbank auch CAD-Modelle abgelegt werden. Diese können dann mit Hilfe der Matlab-Klasse `SerRob` zur Visualisierung verwendet werden.
-Die CAD-Modelle werden im Unterordner `CAD_Robotername` von `mdl_xdof/Typbezeichnung` abgelegt.  
-In jedem CAD-Ordner liegen die CAD-Modelle der einzelnen Roboterkörper im STL-Format (binär, nicht ASCI) und eine Initialisierungsdatei `Robotername_init_CAD.m`. Dort werden z.B. die Koordinatentransformationen zwischen den Körper-Koordinatensystemen und dem Ursprung und der Ausrichtung in den STL-Dateien definiert.  
-Da nur die Datei `Robotername_init_CAD.m` entscheidend ist, werden die CAD-Modelle im ursprünglichen Repo nicht mit eingecheckt (damit das Repo nicht zu groß wird und keine Lizenzprobleme auftreten).
+CAD models can also be stored in the database for the parameterized robot models. They can then be used for visualization with the Matlab class `SerRob`.
+The CAD models are stored in the subfolder `CAD_robotname` of `mdl_xdof/typename`.  
+Each CAD folder contains the CAD models of the individual robot bodies in STL format (binary, not ASCII) and an initialization file `robotname_init_CAD.m`. It defines, e.g., the coordinate transformations between the body frames and the origin and orientation in the STL files.  
+Since only the file `robotname_init_CAD.m` is essential, the CAD models are not checked in to the original repository (so that the repository does not become too large and no license problems occur).
 
 ### Tests
 
-Im Ordner `examples_tests` befinden sich Testskripte, mit denen sich die Funktionen aus dieser Bibliothek ausführen lassen.
+The folder `examples_tests` contains test scripts with which the functions of this library can be run.
 
-Weitere Beispiele befinden sich im Robotik-Repo für die Roboterklasse `SerRob` unter Benutzung der Modelle aus dieser Toolbox.
+Further examples are in the robotics repository for the robot class `SerRob`, using the models of this toolbox.
 
-## Quellen
+## References
 
 * [Ramirez2018] Ramirez, D.: Automatic Generation of Task-specific Mechanisms using Combined Structural and Dimensional Synthesis, Dissertation, Uni Hannover (2018)
 * [KhalilKle1986] Khalil, W. and Kleinfinger, J.-F.: "A new geometric notation for open and closed-loop robots" (1986) <a name="KhalilKle1986"></a> 
